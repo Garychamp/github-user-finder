@@ -4,8 +4,45 @@ const Profile = document.querySelector('#Profile');
 
 searchBtn.addEventListener("click", getUser);
 
-function getUser() {
+searchInput.addEventListener("keypress", function(e) {
+  if (e.key === "Enter") {
+    getUser();
+  }
+});
+
+async function getUser() {
+
   const username = searchInput.value;
-  console.log(username);
+
+  profile.innerHTML = "<p>Loading...</p>";
+
+  try {
+    const response = await fetch(`https://api.github.com/users/${username}`);
+    const data = await response.json();
+
+    if (data.message === "Not Found") {
+      profile.innerHTML = "<p>User not found</p>";
+      return;
+    }
+
+    displayUser(data);
+
+  } catch (error) {
+    profile.innerHTML = "<p>Something went wrong</p>";
+  }
+
 }
+
+function displayUser(user) {
+  profile.innerHTML = `
+    <img src="${user.avatar_url}" width="150">
+    <h2>${user.name || user.login}</h2>
+    <p>${user.bio || "No bio available"}</p>
+    <p>Followers: ${user.followers}</p>
+    <p>Public Repos: ${user.public_repos}</p>
+    <a href="${user.html_url}" target="_blank">View Profile</a>
+  `;
+}
+
+
 

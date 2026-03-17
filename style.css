@@ -2,6 +2,12 @@ body {
   font-family: Arial, sans-serif;
   text-align: center;
   padding: 40px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.dark {
+  background-color: #121212;
+  color: #ffffff;
 }
 
 .search {
@@ -22,3 +28,19 @@ button {
   margin-top: 30px;
 }
 
+img {
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+a {
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: none;
+  color: blue;
+}
+
+/* Dark mode link fix */
+.dark a {
+  color: lightblue;
+}
