@@ -1,65 +1,83 @@
 # GitHub User Finder
 
-A lightweight front-end project for searching GitHub usernames and building a clean profile lookup experience.
-
-This repository is currently in an early development stage. The UI is in place and the search flow is scaffolded, with full GitHub API profile rendering planned next.
+A polished, browser-based app for quickly finding GitHub users and viewing profile details plus recent repositories.
 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Current Status](#current-status)
-- [Features](#features)
+- [Demo and Screenshots](#demo-and-screenshots)
+- [Feature Highlights](#feature-highlights)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
-- [How to Use](#how-to-use)
-- [Roadmap](#roadmap)
+- [Usage](#usage)
+- [API Endpoints Used](#api-endpoints-used)
+- [Behavior and States](#behavior-and-states)
+- [Notes and Limitations](#notes-and-limitations)
 - [Contributing](#contributing)
 - [License](#license)
 - [Author](#author)
 
 ## Overview
 
-GitHub User Finder is a browser-based app designed to help users quickly search for GitHub accounts by username. The project focuses on simplicity, clean UI, and practical API integration with the GitHub Users API.
+GitHub User Finder is a completed front-end project focused on clean UX, practical API usage, and clear client-side state handling.
 
-## Current Status
+Enter a GitHub username to display:
 
-This project is a work in progress.
+- Avatar
+- Name (or login fallback)
+- Bio (or fallback text)
+- Followers count
+- Public repository count
+- Direct profile link
+- Latest 5 repositories, sorted by most recently updated
 
-- Search input and button are implemented.
-- User search interaction is wired up in JavaScript.
-- Username entry is currently captured and logged to the console.
-- Profile rendering and API-driven user data display are planned.
+The app also includes a dark mode toggle with saved theme preference.
 
-## Features
+## Demo and Screenshots
 
-### Implemented
+### Live Demo
 
-- Responsive search interface.
-- Click-to-search interaction.
-- Base styling for layout and readability.
+No hosted demo is linked yet. Run locally in seconds by opening `index.html` in your browser.
 
-### Planned
+### Screenshot Template
 
-- Fetch user data from the GitHub API.
-- Display profile details such as avatar, name, bio, followers, and repositories.
-- Handle invalid usernames and API errors.
-- Add loading and empty-state feedback.
-- Improve accessibility and mobile polish.
+Add your screenshot file to the repo, then replace the placeholder below:
+
+```md
+![GitHub User Finder Screenshot](./path-to-your-screenshot.png)
+```
+
+Optional: add a short GIF demo too:
+
+```md
+![GitHub User Finder Demo](./path-to-your-demo.gif)
+```
+
+## Feature Highlights
+
+- Username search via button click and Enter key
+- Real-time fetch from GitHub REST API
+- Profile and repository rendering in the UI
+- Loading, not-found, and general error states
+- Recent repositories list with external links
+- Dark mode toggle
+- Theme persistence with `localStorage`
 
 ## Tech Stack
 
 - HTML5
 - CSS3
-- Vanilla JavaScript (ES6)
+- Vanilla JavaScript (ES6+)
+- GitHub REST API
 
 ## Project Structure
 
 ```text
 github-user-finder/
-|- index.html      # App markup and structure
-|- style.css       # App styling
-|- script.js       # Search logic and event handling
+|- index.html      # App structure and UI markup
+|- style.css       # Styling, layout, and dark mode rules
+|- script.js       # API logic, rendering, events, and theme persistence
 |- README.md       # Project documentation
 `- LICENSE         # MIT license
 ```
@@ -73,39 +91,50 @@ git clone https://github.com/<your-username>/github-user-finder.git
 cd github-user-finder
 ```
 
-### 2. Run the project
+### 2. Run the app
 
-Because this is a static front-end project, you can run it by opening `index.html` in your browser.
+This is a static front-end project, so you can run it by opening `index.html` directly.
 
-For a better development experience, use a local server (for example, VS Code Live Server).
+Optional: use a local server such as VS Code Live Server for smoother development.
 
-## How to Use
+## Usage
 
-1. Open the app in your browser.
-2. Enter a GitHub username in the input field.
-3. Click **Search**.
-4. Check the browser console to see the captured username (current behavior).
+1. Open the app.
+2. Enter a GitHub username.
+3. Click Search or press Enter.
+4. Review the fetched profile details and latest repositories.
+5. Toggle dark mode as needed.
 
-## Roadmap
+## API Endpoints Used
 
-- Connect to `https://api.github.com/users/{username}`.
-- Render user profile cards in the UI.
-- Add clear user-facing error messages.
-- Add keyboard support and improved accessibility.
-- Introduce optional unit tests for search and rendering logic.
+- `https://api.github.com/users/{username}`
+- `https://api.github.com/users/{username}/repos?sort=updated&per_page=5`
+
+## Behavior and States
+
+- Loading: displays a loading message while data is being fetched.
+- Not found: displays a user-friendly message when a username does not exist.
+- Error: displays a fallback message when an API/network issue occurs.
+- Theme restore: reapplies dark mode automatically from saved preference.
+
+## Notes and Limitations
+
+- Uses unauthenticated GitHub API requests, so rate limiting may occur.
+- Repository list is intentionally capped at 5 latest updated repositories.
+- No build tooling is required.
 
 ## Contributing
 
 Contributions are welcome.
 
-1. Fork the project.
+1. Fork the repository.
 2. Create a feature branch.
 3. Commit your changes.
 4. Open a pull request with a clear description.
 
 ## License
 
-Distributed under the MIT License. See the [LICENSE](LICENSE) file for full details.
+Distributed under the MIT License. See [LICENSE](LICENSE) for details.
 
 ## Author
 
