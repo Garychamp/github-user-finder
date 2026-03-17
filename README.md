@@ -36,9 +36,9 @@ The app also includes a dark mode toggle with saved theme preference.
 
 ## Demo and Screenshots
 
-### Live Demo
+**[Try the live demo here](https://garychamp.github.io/github-user-finder/)**
 
-No hosted demo is linked yet. Run locally in seconds by opening `index.html` in your browser.
+Or run locally in seconds by opening `index.html` in your browser.
 
 ### Screenshot Template
 
