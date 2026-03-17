@@ -29,15 +29,18 @@ async function getUser() {
   profile.innerHTML = "<p>Loading...</p>";
 
   try {
-    const response = await fetch(`https://api.github.com/users/${username}`);
-    const data = await response.json();
+    const userRes = await fetch(`https://api.github.com/users/${username}`);
+    const userData = await userRes.json();
 
-    if (data.message === "Not Found") {
+    if (userData.message === "Not Found") {
       profile.innerHTML = "<p>User not found</p>";
       return;
     }
 
-    displayUser(data);
+    const repoRes = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=5`);
+    const reposData = await repoRes.json();
+
+    displayUser(userData, reposData);
 
   } catch (error) {
     profile.innerHTML = "<p>Something went wrong</p>";
@@ -45,7 +48,14 @@ async function getUser() {
 
 }
 
-function displayUser(user) {
+function displayUser(user, repos) {
+
+  const repoList = repos.map(repo => {
+    return `<li>
+      <a href="${repo.html_url}" target="_blank">${repo.name}</a>
+    </li>`;
+  }).join("");
+
   profile.innerHTML = `
     <img src="${user.avatar_url}" width="150">
     <h2>${user.name || user.login}</h2>
@@ -53,6 +63,9 @@ function displayUser(user) {
     <p>Followers: ${user.followers}</p>
     <p>Public Repos: ${user.public_repos}</p>
     <a href="${user.html_url}" target="_blank">View Profile</a>
+
+    <h3>Latest Repositories</h3>
+    <ul>${repoList}</ul>
   `;
 }
 

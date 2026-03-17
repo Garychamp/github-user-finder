@@ -44,3 +44,28 @@ a {
 .dark a {
   color: lightblue;
 }
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin: 5px 0;
+}
+
+li a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: bold;
+}
+
+.dark li a {
+  color: lightblue;
+}
+
+.top-bar {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
