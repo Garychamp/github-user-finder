@@ -1,6 +1,18 @@
 const searchInput = document.querySelector('#searchInput');
 const searchBtn = document.querySelector('#searchBtn');
 const Profile = document.querySelector('#Profile');
+const toggleBtn = document.querySelector("#toggleTheme");
+
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  // Save preference
+  if (document.body.classList.contains("dark")) {
+    localStorage.setItem("theme", "dark");
+  } else {
+    localStorage.setItem("theme", "light");
+  }
+});
 
 searchBtn.addEventListener("click", getUser);
 
@@ -42,6 +54,10 @@ function displayUser(user) {
     <p>Public Repos: ${user.public_repos}</p>
     <a href="${user.html_url}" target="_blank">View Profile</a>
   `;
+}
+
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
 }
 
 
